@@ -5,17 +5,17 @@ class Solution {
 
         int pivot = findPivot(nums);
 
-        // Array is not rotated
+        // Array is not rotated this is the start if not found return as it binary search
         if (pivot == -1) {
             return binarySearch(nums, target, 0, nums.length - 1);
         }
 
-        // Target is at pivot
+        // Target is at pivot target = 0 index=4 according to example
         if (nums[pivot] == target) {
             return pivot;
         }
 
-        // Search in first half
+        // Search in first half searching...
         if (target >= nums[0]) {
             return binarySearch(nums, target, 0, pivot - 1);
         }
